@@ -1,0 +1,30 @@
+# Personal wallpaper files
+wallpapers/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.gif
+
+# Keep project screenshots
+!screenshots/
+!screenshots/*.png
+!screenshots/*.jpg
+!screenshots/*.jpeg
+
+# Temporary and log files
+*.tmp
+*.log
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# PowerShell temporary files
+*.ps1~
+*.bak
+
+# Editor settings
+.vscode/
+.idea/

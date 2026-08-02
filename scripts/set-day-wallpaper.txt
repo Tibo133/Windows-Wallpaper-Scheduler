@@ -1,0 +1,42 @@
+$wallpaper = "C:\Wallpapers\day.jpg"
+
+if (-not (Test-Path -LiteralPath $wallpaper -PathType Leaf)) {
+    Write-Error "Wallpaper not found: $wallpaper"
+    exit 1
+}
+
+Add-Type @"
+using System.Runtime.InteropServices;
+
+public static class WallpaperManager
+{
+    [DllImport(
+        "user32.dll",
+        CharSet = CharSet.Unicode,
+        SetLastError = true
+    )]
+    public static extern bool SystemParametersInfo(
+        int uiAction,
+        int uiParam,
+        string pvParam,
+        int fWinIni
+    );
+}
+"@
+
+$SPI_SETDESKWALLPAPER = 20
+$SPIF_UPDATEINIFILE = 1
+$SPIF_SENDCHANGE = 2
+
+$result = [WallpaperManager]::SystemParametersInfo(
+    $SPI_SETDESKWALLPAPER,
+    0,
+    $wallpaper,
+    $SPIF_UPDATEINIFILE -bor $SPIF_SENDCHANGE
+)
+
+if (-not $result) {
+    $errorCode = [Runtime.InteropServices.Marshal]::GetLastWin32Error()
+    Write-Error "Unable to apply wallpaper. Windows error code: $errorCode"
+    exit 1
+}
